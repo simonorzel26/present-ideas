@@ -2,8 +2,8 @@ export type Site = {
 	name: string;
 	line: string;
 	href: string;
-	// The site's own app icon, copied into public/icons. Null where the site has none of its own
-	// (kardashevcatalyst.com still serves the stock Next.js favicon): the card shows the initial.
+	// The site's own app icon, copied into public/icons. Null where the site has none of its own:
+	// the card shows the initial.
 	icon: `/icons/${string}.png` | null;
 };
 
@@ -12,7 +12,7 @@ export const sites = [
 		name: "Kardashev Catalyst",
 		line: "The company behind the apps.",
 		href: "https://kardashevcatalyst.com",
-		icon: null,
+		icon: "/icons/kardashev.png",
 	},
 	{
 		name: "Us2",
@@ -49,5 +49,11 @@ export const sites = [
 		line: "NIS2 compliance for companies.",
 		href: "https://nisd2.eu/en",
 		icon: "/icons/nisd2.png",
+	},
+	{
+		name: "Wie viel Regen",
+		line: "Rain gauge for garden and field, in German only.",
+		href: "https://wievielregen.kardashevcatalyst.com",
+		icon: "/icons/wievielregen.png",
 	},
 ] as const satisfies readonly Site[];

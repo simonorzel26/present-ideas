@@ -13,10 +13,10 @@ function SiteIcon({ site }: { site: Site }) {
 }
 
 // The title's link stretches over the card, so the whole card is the link (one link per card).
-// The company's own card spans the row, so the six apps sit in even pairs below it.
+// Eight cards (the company first, then seven apps) fill four even rows of two.
 function SiteCard({ site }: { site: Site }) {
 	return (
-		<li className={site.href === company.url ? "card card-wide" : "card"}>
+		<li className="card">
 			<SiteIcon site={site} />
 			<div className="card-body">
 				<a className="card-link" href={site.href}>
