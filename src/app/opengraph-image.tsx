@@ -27,7 +27,7 @@ export default async function OpengraphImage() {
 				style={{
 					display: "flex",
 					fontSize: 28,
-					letterSpacing: 4,
+					letterSpacing: 2,
 					textTransform: "uppercase",
 					color: "#737373",
 				}}

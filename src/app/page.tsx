@@ -77,8 +77,8 @@ export default async function Home() {
 					<h1>{host.name}</h1>
 					<p className="lead">This domain is parked.</p>
 					<p className="note">
-						Kardashev Catalyst UG, a small software company in Cologne, keeps it
-						here. These are the sites we run.
+						Kardashev Catalyst UG, a small software company in Cologne, looks
+						after it.
 					</p>
 				</header>
 

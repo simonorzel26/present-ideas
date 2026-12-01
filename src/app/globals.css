@@ -21,7 +21,7 @@
 		--line: oklch(1 0 0 / 10%);
 		--line-strong: oklch(1 0 0 / 22%);
 		--card-hover: oklch(1 0 0 / 4%);
-		--icon-edge: oklch(1 0 0 / 10%);
+		--icon-edge: oklch(1 0 0 / 16%);
 		--ring: oklch(0.985 0 0);
 	}
 }
@@ -80,7 +80,7 @@ h1 {
 }
 
 .note {
-	max-width: 34rem;
+	max-width: 40rem;
 	margin: 0.5rem 0 0;
 	color: var(--muted);
 	text-wrap: pretty;
@@ -118,7 +118,8 @@ h1 {
 .card {
 	position: relative;
 	display: flex;
-	align-items: center;
+	/* Top-aligned, so titles line up across a row when one description wraps. */
+	align-items: flex-start;
 	gap: 0.875rem;
 	min-height: 4.75rem;
 	padding: 1rem;
@@ -128,9 +129,16 @@ h1 {
 		transform 150ms ease-out;
 }
 
-.card:hover {
-	border-color: var(--line-strong);
-	background: var(--card-hover);
+/* Only where a pointer hovers; on touch a hover state would stick after the tap. */
+@media (hover: hover) {
+	.card:hover {
+		border-color: var(--line-strong);
+		background: var(--card-hover);
+	}
+
+	.card:hover .card-chevron {
+		color: var(--fg);
+	}
 }
 
 .card:active {
@@ -168,7 +176,13 @@ h1 {
 	color: var(--fg);
 	font-weight: 600;
 	text-decoration: none;
-	outline: none;
+}
+
+/* The ring goes on the whole card instead (see .card:has above). */
+@supports selector(:has(*)) {
+	.card-link:focus-visible {
+		outline: none;
+	}
 }
 
 .card-link::after {
@@ -180,9 +194,10 @@ h1 {
 
 .card-line {
 	margin: 0.125rem 0 0;
-	color: var(--muted);
+	color: var(--soft);
 	font-size: 0.875rem;
 	line-height: 1.4;
+	text-wrap: pretty;
 }
 
 .card-host {
@@ -195,12 +210,9 @@ h1 {
 
 .card-chevron {
 	flex: none;
+	align-self: center;
 	color: var(--muted);
 	transition: color 150ms ease-out;
-}
-
-.card:hover .card-chevron {
-	color: var(--fg);
 }
 
 /* Footer */
