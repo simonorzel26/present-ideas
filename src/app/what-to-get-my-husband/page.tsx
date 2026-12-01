@@ -19,6 +19,7 @@ export default function WhatToGetMyHusbandPage() {
     <SeoRedirect
       title="Thoughtful gifts for your husband"
       intro="Let your chats surface ideas he’ll actually use."
+      partnerNote
     />
   );
 }

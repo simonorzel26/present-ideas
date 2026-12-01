@@ -19,6 +19,7 @@ export default function WhatToGetMyGirlfriendPage() {
     <SeoRedirect
       title="Thoughtful gifts for your girlfriend"
       intro="Use your conversations to surface ideas she’ll actually love."
+      partnerNote
     />
   );
 }

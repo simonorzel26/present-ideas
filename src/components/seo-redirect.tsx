@@ -11,9 +11,11 @@ type SeoRedirectProps = {
   title: string;
   intro: string;
   redirectMs?: number;
+  /** Only for partner pages: one editorial line about a gift that is time together, not a thing. */
+  partnerNote?: boolean;
 };
 
-export function SeoRedirect({ title, intro, redirectMs = 6000 }: SeoRedirectProps) {
+export function SeoRedirect({ title, intro, redirectMs = 6000, partnerNote = false }: SeoRedirectProps) {
   const router = useRouter();
 
   useEffect(() => {
@@ -97,6 +99,15 @@ export function SeoRedirect({ title, intro, redirectMs = 6000 }: SeoRedirectProp
                 <li><strong>Family:</strong> something for their routine, upgrade a tool they use, a framed memory.</li>
                 <li><strong>Friend:</strong> inside‑joke merch, shared hobby gear, tickets to something you have discussed.</li>
               </ul>
+              {partnerNote && (
+                <p>
+                  If you would rather give something that is not a thing, try a habit for two.{" "}
+                  <a href="https://wirzwei.app/en" target="_blank" rel="noopener noreferrer" className="font-semibold underline">Us2</a> is
+                  a couples app that asks you both the same question every day. You each answer on
+                  your own, then read both answers side by side and talk about them. The first
+                  three days are free.
+                </p>
+              )}
 
               <h2>FAQ</h2>
               <p><strong>Do I need a chat export?</strong> It helps a lot. If you cannot export, jot down a few topics you have been discussing and use those instead.</p>
