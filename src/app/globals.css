@@ -109,10 +109,6 @@ h1 {
 	.cards {
 		grid-template-columns: 1fr 1fr;
 	}
-
-	.card-wide {
-		grid-column: 1 / -1;
-	}
 }
 
 .card {
