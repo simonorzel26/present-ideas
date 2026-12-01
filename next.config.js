@@ -1,15 +1,7 @@
 /** @type {import("next").NextConfig} */
+// Redirects (other paths to /, www to apex) live in src/middleware.ts, next to the host lookup.
 const config = {
-	// The site is parked: every path except the home page goes to it.
-	async redirects() {
-		return [
-			{
-				source: "/:path((?!_next/|favicon\\.ico$).+)",
-				destination: "/",
-				permanent: true,
-			},
-		];
-	},
+	poweredByHeader: false,
 };
 
 export default config;
