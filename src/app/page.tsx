@@ -1,3 +1,5 @@
+import { getDomain } from "@/lib/domain";
+
 const sites = [
 	{
 		name: "Kardashev Catalyst",
@@ -36,15 +38,13 @@ const sites = [
 	},
 ] as const;
 
-export default function Home() {
+export default async function Home() {
+	const domain = await getDomain();
 	return (
 		<main>
-			<h1>Present Ideas</h1>
-			<p className="lead">
-				This site is parked and no longer updated. These are the sites its owner
-				runs now.
-			</p>
-			<h2>Other sites</h2>
+			<h1>{domain}</h1>
+			<p className="lead">This domain is parked.</p>
+			<h2>Other sites by Kardashev Catalyst</h2>
 			<ul>
 				{sites.map((site) => (
 					<li key={site.href}>
