@@ -1,14 +1,16 @@
 import "./globals.css";
 
+import { getDomain } from "@/lib/domain";
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 
-export const metadata: Metadata = {
-	title: "Present Ideas",
-	description:
-		"Present Ideas is parked and no longer updated. Here are the other sites its owner runs.",
-	alternates: { canonical: "https://present-ideas.com" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+	const domain = await getDomain();
+	return {
+		title: domain,
+		description:
+			"This domain is parked. Here are the sites run by Kardashev Catalyst.",
+	};
+}
 
 export const viewport: Viewport = {
 	themeColor: [
@@ -22,14 +24,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
 	return (
 		<html lang="en">
-			<body>
-				{children}
-				<Script
-					defer
-					data-domain="present-ideas.com"
-					src="https://t.ngtly.com/js/script.js"
-				/>
-			</body>
+			<body>{children}</body>
 		</html>
 	);
 }
