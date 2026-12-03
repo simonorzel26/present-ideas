@@ -211,6 +211,107 @@ h1 {
 	transition: color 150ms ease-out;
 }
 
+/* Article (the one guide stielpreis.de keeps) */
+.article .hero {
+	margin-bottom: 2.5rem;
+}
+
+.article h1 {
+	font-size: clamp(1.75rem, 6vw, 2.5rem);
+}
+
+.prose {
+	color: var(--soft);
+	text-wrap: pretty;
+}
+
+.prose h2 {
+	margin: 2.5rem 0 0.75rem;
+	color: var(--fg);
+	font-size: 1.375rem;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote {
+	margin: 0 0 1rem;
+}
+
+.prose ul,
+.prose ol {
+	padding-left: 1.5rem;
+}
+
+.prose strong,
+.prose dt {
+	color: var(--fg);
+	font-weight: 600;
+}
+
+.prose a {
+	color: var(--fg);
+	text-underline-offset: 0.2em;
+}
+
+.prose blockquote {
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--line);
+	border-radius: 0.625rem;
+}
+
+.prose blockquote p {
+	margin: 0;
+}
+
+.prose table {
+	display: block;
+	max-width: 100%;
+	margin: 0 0 1.25rem;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font-size: 0.9375rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.prose th,
+.prose td {
+	padding: 0.5rem 0.75rem;
+	border-bottom: 1px solid var(--line);
+	text-align: left;
+	vertical-align: top;
+}
+
+.prose th {
+	color: var(--fg);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.prose dd {
+	margin: 0.25rem 0 1.25rem;
+}
+
+.prose dt {
+	margin-top: 1rem;
+}
+
+.back {
+	margin: 3rem 0 0;
+}
+
+.back a {
+	color: var(--muted);
+	text-underline-offset: 0.2em;
+}
+
+.back a:hover {
+	color: var(--fg);
+}
+
 /* Footer */
 .footer {
 	display: flex;

@@ -1,4 +1,5 @@
 import { INDEXNOW_KEY } from "@/data/domains";
+import { stielpreisGuide } from "@/data/stielpreis-guide";
 import { resolveHost } from "@/lib/host";
 import { type NextRequest, NextResponse } from "next/server";
 
@@ -36,6 +37,13 @@ export function middleware(request: NextRequest) {
 	// Browsers and some crawlers ask for /favicon.ico without reading the page's icon link.
 	if (pathname === "/favicon.ico") {
 		return NextResponse.rewrite(new URL("/icon", request.url));
+	}
+	// The one guide that stays up, on its own domain only.
+	if (
+		pathname === stielpreisGuide.path &&
+		host.name === stielpreisGuide.hostName
+	) {
+		return NextResponse.next();
 	}
 	if (
 		SERVED_PATHS.has(pathname) ||
